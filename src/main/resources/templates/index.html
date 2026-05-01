@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Analyzer</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #0f1117; color: #e0e0e0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: #1a1d27; border-radius: 16px; padding: 2.5rem; width: 100%; max-width: 520px; border: 1px solid #2a2d3a; }
+        h1 { font-size: 1.6rem; margin-bottom: 0.4rem; color: #ffffff; }
+        .subtitle { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+        .upload-area { border: 2px dashed #2a2d3a; border-radius: 12px; padding: 2.5rem; text-align: center; cursor: pointer; transition: border-color 0.2s; margin-bottom: 1.5rem; }
+        .upload-area:hover { border-color: #4ade80; }
+        .upload-icon { font-size: 3rem; margin-bottom: 0.75rem; }
+        .upload-text { color: #888; font-size: 0.9rem; }
+        .file-name { margin-top: 0.75rem; font-size: 0.85rem; color: #4ade80; }
+        input[type="file"] { display: none; }
+        .btn { width: 100%; padding: 0.8rem; background: #4ade80; color: #0f1117; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        .btn:hover { background: #22c55e; }
+        .btn:disabled { background: #2a2d3a; color: #555; cursor: not-allowed; }
+        .tag { display: inline-block; background: #1F4E79; color: #a0c4f1; font-size: 11px; padding: 3px 10px; border-radius: 20px; margin-right: 6px; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Image Analyzer</h1>
+    <p class="subtitle">Resim yükle, anında analiz et — Ilayda Öztürk</p>
+
+    <form action="/analyze" method="post" enctype="multipart/form-data">
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">🖼️</div>
+            <div class="upload-text">Tıkla veya resmi buraya sürükle</div>
+            <div class="upload-text">JPG, PNG, GIF, BMP desteklenir</div>
+            <div class="file-name" id="fileName"></div>
+        </div>
+        <input type="file" id="fileInput" name="file" accept="image/*" onchange="updateFileName(this)">
+        <button type="submit" class="btn" id="submitBtn" disabled>Analiz Et</button>
+    </form>
+
+    <div style="margin-top: 1.5rem;">
+        <span class="tag">Boyut Analizi</span>
+        <span class="tag">Renk Tespiti</span>
+        <span class="tag">Parlaklık Ölçümü</span>
+        <span class="tag">Format Bilgisi</span>
+    </div>
+</div>
+
+<script>
+    function updateFileName(input) {
+        const fileName = input.files[0]?.name;
+        document.getElementById('fileName').textContent = fileName || '';
+        document.getElementById('submitBtn').disabled = !fileName;
+    }
+</script>
+</body>
+</html>

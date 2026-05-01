@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Analyzer - Sonuç</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #0f1117; color: #e0e0e0; padding: 2rem; }
+        .header { margin-bottom: 2rem; }
+        h1 { font-size: 1.5rem; color: #ffffff; margin-bottom: 0.25rem; }
+        .subtitle { color: #888; font-size: 0.9rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .card { background: #1a1d27; border-radius: 12px; padding: 1.25rem; border: 1px solid #2a2d3a; }
+        .card-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .card-label { font-size: 0.8rem; color: #888; margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .card-value { font-size: 1.1rem; font-weight: bold; color: #ffffff; }
+        .color-preview { display: flex; align-items: center; gap: 10px; }
+        .color-box { width: 32px; height: 32px; border-radius: 6px; border: 1px solid #3a3d4a; flex-shrink: 0; }
+        .error-box { background: #2a1a1a; border: 1px solid #f87171; border-radius: 8px; padding: 1rem; color: #f87171; margin-bottom: 1rem; }
+        .back-btn { display: inline-block; margin-top: 1rem; padding: 0.6rem 1.5rem; background: #2a2d3a; color: #e0e0e0; border-radius: 8px; text-decoration: none; font-size: 0.9rem; }
+        .back-btn:hover { background: #3a3d4a; }
+        .filename { background: #1a1d27; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: #888; border: 1px solid #2a2d3a; }
+        .filename span { color: #4ade80; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>Image Analyzer — Sonuç</h1>
+    <p class="subtitle">Ilayda Öztürk</p>
+</div>
+
+<div th:if="${error}" class="error-box" th:text="${error}"></div>
+
+<div th:if="${report}">
+    <div class="filename">
+        Dosya: <span th:text="${report.filename()}"></span>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-icon">📄</div>
+            <div class="card-label">Format</div>
+            <div class="card-value" th:text="${report.format()}"></div>
+        </div>
+        <div class="card">
+            <div class="card-icon">💾</div>
+            <div class="card-label">Dosya Boyutu</div>
+            <div class="card-value" th:text="${report.fileSize()}"></div>
+        </div>
+        <div class="card">
+            <div class="card-icon">📐</div>
+            <div class="card-label">Genişlik</div>
+            <div class="card-value" th:text="${report.width()} + ' px'"></div>
+        </div>
+        <div class="card">
+            <div class="card-icon">📏</div>
+            <div class="card-label">Yükseklik</div>
+            <div class="card-value" th:text="${report.height()} + ' px'"></div>
+        </div>
+        <div class="card">
+            <div class="card-icon">☀️</div>
+            <div class="card-label">Parlaklık</div>
+            <div class="card-value" th:text="${report.brightness()}"></div>
+        </div>
+        <div class="card">
+            <div class="card-icon">🎨</div>
+            <div class="card-label">Baskın Renk</div>
+            <div class="color-preview">
+                <div class="color-box" th:style="'background-color:' + ${report.dominantColor()}"></div>
+                <div class="card-value" th:text="${report.dominantColor()}"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="/" class="back-btn">← Yeni resim analiz et</a>
+</body>
+</html>
